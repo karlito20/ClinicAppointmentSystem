@@ -21,14 +21,26 @@
 
         <section class="border border-slate-200 bg-white p-5 shadow-sm">
             <form method="GET" action="{{ route('appointments.index') }}" class="grid gap-4 lg:grid-cols-12">
-                <div class="space-y-2 lg:col-span-7">
+                <div class="space-y-2 lg:col-span-5">
                     <label for="search" class="text-sm font-medium text-slate-700">Search</label>
                     <input id="search" type="search" name="search" value="{{ $search ?? '' }}"
-                        placeholder="Search patient, doctor, service, or phone number"
+                        placeholder="Search ID, patient, doctor, service, or phone number"
                         class="block w-full border-slate-300 bg-white text-slate-900 shadow-sm focus:border-slate-400 focus:ring-0">
                 </div>
 
-                <div class="space-y-2 lg:col-span-3">
+                <div class="space-y-2 lg:col-span-2">
+                    <label for="date" class="text-sm font-medium text-slate-700">Date</label>
+                    <input id="date" type="date" name="date" value="{{ $date ?? '' }}"
+                        class="block w-full border-slate-300 bg-white text-slate-900 shadow-sm focus:border-slate-400 focus:ring-0">
+                </div>
+
+                <div class="space-y-2 lg:col-span-2">
+                    <label for="time" class="text-sm font-medium text-slate-700">Time</label>
+                    <input id="time" type="time" name="time" value="{{ $time ?? '' }}"
+                        class="block w-full border-slate-300 bg-white text-slate-900 shadow-sm focus:border-slate-400 focus:ring-0">
+                </div>
+
+                <div class="space-y-2 lg:col-span-2">
                     <label for="status" class="text-sm font-medium text-slate-700">Status</label>
                     <select id="status" name="status"
                         class="block w-full border-slate-300 bg-white text-slate-900 shadow-sm focus:border-slate-400 focus:ring-0">
@@ -44,7 +56,7 @@
                     </select>
                 </div>
 
-                <div class="flex items-end gap-2 lg:col-span-2">
+                <div class="flex items-end gap-2 lg:col-span-1">
                     <button type="submit"
                         class="inline-flex h-11 items-center justify-center border border-slate-300 bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800">
                         Filter

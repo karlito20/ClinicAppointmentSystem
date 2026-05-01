@@ -15,6 +15,8 @@ class AppointmentController extends Controller
     {
         $search = $request->string('search')->trim()->toString();
         $status = $request->string('status')->trim()->toString();
+        $date = $request->string('date')->trim()->toString();
+        $time = $request->string('time')->trim()->toString();
         $user = $request->user();
 
         $appointments = Appointment::query()
@@ -26,7 +28,10 @@ class AppointmentController extends Controller
             })
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($searchQuery) use ($search) {
-                    $searchQuery->whereHas('patient', function ($patientQuery) use ($search) {
+                    $searchQuery->where(function ($idQuery) use ($search) {
+                        $idQuery->where('appointments.id', $search)
+                            ->orWhere('appointments.id', 'like', "%{$search}%");
+                    })->orWhereHas('patient', function ($patientQuery) use ($search) {
                         $patientQuery->where('first_name', 'like', "%{$search}%")
                             ->orWhere('middle_name', 'like', "%{$search}%")
                             ->orWhere('last_name', 'like', "%{$search}%")
@@ -42,13 +47,19 @@ class AppointmentController extends Controller
             ->when($status !== '' && $status !== 'all', function ($query) use ($status) {
                 $query->where('status', $status);
             })
+            ->when($date !== '', function ($query) use ($date) {
+                $query->whereDate('appointment_date', $date);
+            })
+            ->when($time !== '', function ($query) use ($time) {
+                $query->whereTime('appointment_start_time', $time);
+            })
             ->latest('appointment_date')
             ->latest('appointment_start_time')
             ->paginate(10)
             ->withQueryString();
         $doctors = Doctor::all();
 
-        return view('appointments.index', compact('appointments', 'doctors', 'search', 'status'));
+        return view('appointments.index', compact('appointments', 'doctors', 'search', 'status', 'date', 'time'));
     }
 
     /**
@@ -144,6 +155,4 @@ class AppointmentController extends Controller
 
         return redirect()->route('appointments.index')->with('success', 'Appointment status updated successfully.');
     }
-
-
 }

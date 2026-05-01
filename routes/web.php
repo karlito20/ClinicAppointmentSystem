@@ -63,6 +63,4 @@ Route::patch('/cancel-appointment/{appointment}', [HomeController::class, 'cance
 Route::get('/reschedule-appointment/{appointment}', [HomeController::class, 'reschedule'])->name('home.reschedule');
 Route::patch('/reschedule-appointment/{appointment}', [HomeController::class, 'updateReschedule'])->name('home.reschedule.update');
 
-// todo: patient resched
-
 require __DIR__ . '/auth.php';
